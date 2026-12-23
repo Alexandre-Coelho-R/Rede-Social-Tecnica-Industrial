@@ -23,10 +23,10 @@ if (!$post) exit("Esse post não existe");
         <input type="text" id="titulo" name="titulo" value="<?=$post["titulo"]?>" maxlength="50" required>
 
         <label for="nome">Mídia:</label>
-        <input type="text" id="midia" name="midia" value="<?=$post["midia"]?>" maxlength="50">
+        <input type="text" id="midia" name="midia" value="<?=$post["midia"]?>" maxlength="500">
 
         <label for="nome">Descrição:</label>
-        <input type="text" id="descricao" name="descricao" value="<?=$post["descricao"]?>" maxlength="300" required>
+        <input type="text" id="descricao" name="descricao" value="<?=$post["descricao"]?>" maxlength="200" required>
 
         <input type="hidden" id="id" name="id" value="<?=$id?>">
         

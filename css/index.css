@@ -3,7 +3,7 @@ h1 {
     text-wrap: balance;
     text-align: center;
     margin-top: 15px;
-    margin-bottom: 25px;
+    margin-bottom: 22px;
     font-family: Georgia, serif;
     background-color: lightblue;
 }
@@ -12,7 +12,7 @@ h1 {
     display: grid;
     grid-template-columns: 1fr;
     padding: 3%;
-    gap: 35px;
+    gap: 30px;
 }
 
 .post, .post > * {
@@ -23,17 +23,23 @@ h1 {
     margin-bottom: 5px;
     text-align: center;
     text-wrap: balance;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: "Segoe UI", sans-serif;
 }
 
-.post > h3 {
+.post > p {
     margin-top: 2px;
     text-align: left;
+    font-size: 16px;
+    font-weight: 400;
+    font-family: "Segoe UI", sans-serif;
 }
 
 .reacao {
     margin-top: 8px;
     display: flex;
-    gap: 8px;
+    gap: 7px;
 }
 
 .comentario {
