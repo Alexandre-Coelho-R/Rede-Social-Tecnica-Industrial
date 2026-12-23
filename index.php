@@ -1,6 +1,4 @@
 <?php
-session_start();
-
 require_once './includes/funcoes.php';
 
 $conn = conectar_bd();
@@ -20,9 +18,9 @@ $conn = conectar_bd();
             // $midia = "./imagens/" . $linha["midia"];
             $midia = "condicoesespeciais.webp";
             $descricao = $linha["descricao"];
-            // $curtidas = $linha["curtidas"];
+            $curtidas = $linha["curtidas"];
 
-            $classeLike = ($_SESSION["curtidos"][$id] ?? false) ? "like ativo" : "like";
+            $classeLike = (isset($_COOKIE["curtido_" . $id])) ? "like ativo" : "like";
 
             echo "
             <section class='post'>
@@ -31,12 +29,14 @@ $conn = conectar_bd();
                 <p>$descricao</p>
                 <form method='POST' class='reacao' id='form-$id'>
                     <input type='hidden' value='$id' name='id'>
-                    <textarea rows='1' placeholder='Escreva seu comentário' class='comentario' maxlength='100'></textarea>
+                    <textarea rows='1' placeholder='Escreva seu comentário' class='comentario' name='comentario' maxlength='100'></textarea>
                     <button class='$classeLike' type='submit' formaction='backend/curtir-post.php'><i class='fa-solid fa-heart'></i></button>
                     <button class='enviar oculto' type='submit' formaction='backend/comentar-post.php'><i class='fa-solid fa-paper-plane'></i></button>
                 </form>
             </section>
             ";
+
+            echo $curtidas;
         }
         ?>
     </div>
