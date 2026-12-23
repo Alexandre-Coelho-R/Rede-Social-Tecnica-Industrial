@@ -1,0 +1,54 @@
+h1 {
+    text-align: center;
+    font-size: 45px;
+    margin-top: 10px;
+    margin-bottom: 5px;
+}
+
+#link_edicao {
+    text-decoration: none;
+    display: block;
+    width: fit-content;
+    margin: 0 auto;
+    font-size: 20px;
+    margin-bottom: 25px;
+}
+
+#item {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 10px;
+    gap: 10px;
+}
+
+.itens {
+    border-radius: 10px;
+    background-color: lightblue;
+}
+
+.itens > img {
+    display: block;
+    max-width: 80%;
+    max-height: 500px;
+    margin: auto;
+}
+
+.itens > h2 {
+    text-align: center;
+    font-size: 25px;
+    margin-top: 8px;
+    margin-bottom: 8px;
+}
+
+.itens > h3 {
+    text-align: center;
+    font-size: 18px;
+    margin-top: 8px;
+    margin-bottom: 4px;
+}
+
+@media (width < 800px) {
+    #item {
+        grid-template-columns: 1fr;
+    }
+}

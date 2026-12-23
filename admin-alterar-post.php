@@ -1,0 +1,36 @@
+<?php
+
+require_once './includes/funcoes.php';
+
+$conn = conectar_bd();
+
+$id = $_GET["id"];
+
+$sql = "SELECT titulo, midia, descricao FROM post WHERE id = :id";
+
+$variavel = $conn->prepare($sql);
+$variavel->execute([":id" => $id]);
+
+$post = $variavel->fetch(PDO::FETCH_ASSOC);
+
+if (!$post) exit("Esse post não existe");
+?>
+
+<?php $css="admin.css"; require_once './includes/cabecalho.php'; ?>
+<body>
+    <form action="backend/editar-post.php" method="post" enctype="multipart/form-data">
+        <label for="nome">Título:</label>
+        <input type="text" id="titulo" name="titulo" value="<?=$post["titulo"]?>" maxlength="50" required>
+
+        <label for="nome">Mídia:</label>
+        <input type="text" id="midia" name="midia" value="<?=$post["midia"]?>" maxlength="50">
+
+        <label for="nome">Descrição:</label>
+        <input type="text" id="descricao" name="descricao" value="<?=$post["descricao"]?>" maxlength="300" required>
+
+        <input type="hidden" id="id" name="id" value="<?=$id?>">
+        
+        <button type="submit">Editar</button>
+    </form>
+</body>
+</html>
