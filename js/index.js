@@ -2,13 +2,14 @@ document.querySelectorAll(".reacao").forEach(reacao => {
     const comentario = reacao.querySelector(".comentario");
     const like = reacao.querySelector(".like");
     const enviar = reacao.querySelector(".enviar");
+    const box_do_like = reacao.querySelector(".box-do-like");
 
     comentario.addEventListener("input", () => {
         if (comentario.value === "") {
-            like.classList.remove("oculto");
+            box_do_like.classList.remove("oculto");
             enviar.classList.add("oculto");
         } else {
-            like.classList.add("oculto");
+            box_do_like.classList.add("oculto");
             enviar.classList.remove("oculto");
         }
 

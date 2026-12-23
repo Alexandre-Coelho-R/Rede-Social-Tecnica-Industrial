@@ -8,9 +8,12 @@
     --normal-text-size: calc(12.8px + 0.405vw);
     --medium-text-size: calc(13.2px + 0.88vw);
     --medium-big-text-size: calc(16.6px + 0.44vw);
-    --big-text-size: calc(24px + 1.88vw);
+    --big-text-size: calc(20px + 1.88vw);
 
     --title-font-size: clamp(70px, calc(20px + 9.375vw), 200px);
 
-    --logo-size: clamp(125px,11vw,185px);    
+    --logo-size: clamp(125px,11vw,185px); 
+    
+    --font-title: 'Plus Jakarta Sans', sans-serif;
+    --font-text: 'Inter', sans-serif;
 }
