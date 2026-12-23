@@ -21,6 +21,5 @@ try {
     exit("Erro na conexão com o banco de dados.");
 }
 
-header("Location: ../admin.php");
-exit;
+voltarPagina("../admin.php");
 ?>

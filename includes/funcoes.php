@@ -8,4 +8,9 @@ function conectar_bd() {
 
     return $conn;
 }
+
+function voltarPagina($pagina) {
+    header("Location: " . $pagina);
+    exit;
+}
 ?>
