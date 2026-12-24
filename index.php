@@ -1,10 +1,9 @@
 <?php
-require_once './includes/funcoes.php';
-
-$conn = conectar_bd();
+$css="index.css"; $js="index.js";
+include "_header.php";
 ?>
 
-<?php $css="index.css"; $js="index.js"; require_once './includes/cabecalho.php'; ?>
+
 
 
 <body>
@@ -47,4 +46,10 @@ $conn = conectar_bd();
         }
         ?>
     </div>
+
+
 </body>
+
+<?php 
+    include '_rodape.php';
+?>
