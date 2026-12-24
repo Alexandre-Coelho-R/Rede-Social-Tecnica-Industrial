@@ -10,7 +10,7 @@ $conn = conectar_bd();
 
     <div id="posts">
         <?php
-        $select = $conn -> query("SELECT * FROM post");
+        $select = $conn -> query("SELECT * FROM post ORDER BY id DESC");
 
         while ($linha = $select->fetch() ) {
             $id = $linha["id"];
@@ -38,7 +38,7 @@ $conn = conectar_bd();
                 </form>
             ";
 
-            $select2 = $conn -> query("SELECT texto FROM comentario WHERE fk_post=$id");
+            $select2 = $conn -> query("SELECT texto FROM comentario WHERE fk_post=$id ORDER BY id_comentario ASC");
             $textos_comentarios = $select2 -> fetchAll(PDO::FETCH_COLUMN);
 
             if (count($textos_comentarios) > 0) {
