@@ -1,6 +1,6 @@
 <?php
 
-require_once './includes/funcoes.php';
+require_once 'backend/funcoes.php';
 
 $conn = conectar_bd();
 
@@ -16,7 +16,7 @@ $post = $variavel->fetch(PDO::FETCH_ASSOC);
 if (!$post) exit("Esse post não existe");
 ?>
 
-<?php $css="admin.css"; require_once './includes/cabecalho.php'; ?>
+<?php $css="admin.css"; require_once '_cabecalho.php'; ?>
 <body>
     <form action="backend/editar-post.php" method="post" enctype="multipart/form-data">
         <label for="nome">Título:</label>

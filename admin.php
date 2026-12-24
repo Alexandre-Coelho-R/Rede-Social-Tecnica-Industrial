@@ -1,10 +1,10 @@
 <?php
-require_once './includes/funcoes.php';
+require_once 'backend/funcoes.php';
 
 $conn = conectar_bd();
 ?>
 
-<?php $css="admin.css"; require_once './includes/cabecalho.php'; ?>
+<?php $css="admin.css"; require_once '_cabecalho.php'; ?>
 <body>
     <h1>Rede Social Técnica Industrial</h1>
 

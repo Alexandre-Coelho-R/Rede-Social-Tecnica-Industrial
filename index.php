@@ -1,16 +1,12 @@
 <?php
-$css="index.css"; $js="index.js";
-include "_header.php";
+require_once 'backend/funcoes.php';
+
+$conn = conectar_bd();
 ?>
 
-
-
-
+<?php $css="index.css"; $js="index.js"; require_once '_cabecalho.php'; ?>
 <body>
-    <header>
-        <img src="cti.png">
-        <h1>Rede Social Técnica Industrial</h1>
-    </header>
+    <h1>Rede Social Técnica Industrial</h1>
 
     <div id="posts">
         <?php
@@ -42,14 +38,8 @@ include "_header.php";
                 </form>
             </section>
             ";
-
         }
         ?>
     </div>
-
-
 </body>
-
-<?php 
-    include '_rodape.php';
-?>
+</html>

@@ -1,40 +1,26 @@
-header{
+h1 {
+    font-size: var(--big-text-size);
+    text-wrap: balance;
+    
+    text-align: center;
     padding-top: 15px;
     padding-bottom: 15px;
-    margin-bottom: 22px;
-    background-color: lightblue;
-    display: flex;
-    text-align: center;
-}
-
-header > h1 {
-    font-size: var(--big-text-size);
-    font-family: var(--font-title);
-    text-wrap: balance;
-    text-align: center;
-
+    margin-bottom: 10px;
     font-family: Georgia, serif;
-}
-
-header > img{
-    width: var(--logo-size);
-    height: auto;
-    object-fit: contain;
-    display: block;
+    background-color: lightblue;
 }
 
 #posts {
     display: grid;
-    grid-template-columns: 1fr;
-    padding: 3%;
-    gap: 30px;
-    background-color: #F0F2F5;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    padding: 2%;
+    gap: 25px;
 }
 
 .post{
-    background-color: #ece8da;
+    background-color: #F0F2F5;
     padding: 10px;
-    border-radius: 5%;
+    border-radius: 4%;
 }
 
 .post, .post > * {
@@ -72,24 +58,26 @@ header > img{
     border-radius: 20px;
     font-size: 16px;
     resize: none;
-    font-family: inherit;
+    font-family: var(--font-text);
     overflow-y: hidden;
+}
+
+.box-do-like{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
 }
 
 .like {
     background: none;
     border: none;
-    font-size: 130%;
+    font-size: 140%;
     cursor: pointer;
     color: gray;
 }
 
 .like.ativo {
     color: red;
-}
-
-.like.oculto {
-    display: none;
 }
 
 .enviar {
@@ -102,10 +90,4 @@ header > img{
 
 .oculto {
     display: none !important;
-}
-
-.box-do-like{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
 }

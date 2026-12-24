@@ -1,5 +1,5 @@
 <?php
-require_once '../includes/funcoes.php';
+require_once 'funcoes.php';
 
 if (!isset($_POST["id"])) voltarPagina("../index.php");
 

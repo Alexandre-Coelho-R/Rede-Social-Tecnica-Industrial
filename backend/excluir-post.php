@@ -1,6 +1,6 @@
 <?php
 
-require_once '../includes/funcoes.php';
+require_once 'funcoes.php';
 
 $conn = conectar_bd();
 
