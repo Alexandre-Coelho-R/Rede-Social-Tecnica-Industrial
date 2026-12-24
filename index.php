@@ -21,8 +21,7 @@ $conn = conectar_bd();
             $curtidas = $linha["curtidas"];
 
             $classeLike = (isset($_COOKIE["curtido_" . $id])) ? "like ativo" : "like";
-
-            for ($i = 0; $i < 1; $i++)
+            
             echo "
             <section class='post'>
                 <h2>$titulo</h2>
@@ -37,8 +36,29 @@ $conn = conectar_bd();
                     </div>
                     <button class='enviar oculto' type='submit' formaction='backend/comentar-post.php'><i class='fa-solid fa-paper-plane'></i></button>
                 </form>
-            </section>
             ";
+
+            $select2 = $conn -> query("SELECT texto FROM comentario WHERE fk_post=$id");
+            $textos_comentarios = $select2 -> fetchAll(PDO::FETCH_COLUMN);
+
+            if (count($textos_comentarios) > 0) {
+                echo "
+                <div class='comentarios'>
+                    <div class='textos'>
+                ";
+
+                foreach ($textos_comentarios as $texto_comentario) {
+                    echo "<p>" . htmlspecialchars($texto_comentario) . "</p>";
+                }
+
+                echo "
+                    </div>
+                    <button class='botao'>Mostrar comentários</button>
+                </div>
+                ";
+            }
+            
+            echo "</section>";
         }
         ?>
     </div>

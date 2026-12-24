@@ -91,3 +91,24 @@ h1 {
 .oculto {
     display: none !important;
 }
+
+.comentarios {
+    margin-top: 11px;
+}
+
+.comentarios > .textos {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 6px;
+}
+
+.comentarios > .textos > p {
+    background-color: #d0d7e2;
+    border-radius: 10px;
+    padding: 3px 7px;
+}
+
+.comentarios > .botao {
+    width: 100%;
+}

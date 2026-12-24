@@ -16,3 +16,17 @@ document.querySelectorAll(".reacao").forEach(reacao => {
         comentario.style.height = comentario.scrollHeight + 2 + "px";
     });
 });
+
+document.querySelectorAll(".comentarios").forEach(comentarios => {
+    const textos = comentarios.querySelector(".textos");
+    const botao = comentarios.querySelector(".botao");
+
+    textos.classList.add("oculto");
+    let oculto = true;
+
+    botao.addEventListener("click", () => {
+        botao.textContent = oculto ? "Ocultar comentários" : "Mostrar comentários";
+        textos.classList.toggle("oculto");
+        oculto = !oculto
+    })
+});
