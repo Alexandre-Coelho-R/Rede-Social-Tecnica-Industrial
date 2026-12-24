@@ -15,8 +15,7 @@ $conn = conectar_bd();
         while ($linha = $select->fetch() ) {
             $id = $linha["id"];
             $titulo = $linha["titulo"];
-            // $midia = "./imagens/" . $linha["midia"];
-            $midia = "condicoesespeciais.webp";
+            $midia = "midia/" . $linha["midia"];
             $descricao = $linha["descricao"];
             $curtidas = $linha["curtidas"];
 
