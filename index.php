@@ -22,6 +22,7 @@ $conn = conectar_bd();
 
             $classeLike = (isset($_COOKIE["curtido_" . $id])) ? "like ativo" : "like";
 
+            for ($i = 0; $i < 1; $i++)
             echo "
             <section class='post'>
                 <h2>$titulo</h2>
