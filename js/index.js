@@ -17,16 +17,22 @@ document.querySelectorAll(".reacao").forEach(reacao => {
     });
 });
 
-document.querySelectorAll(".comentarios").forEach(comentarios => {
-    const textos = comentarios.querySelector(".textos");
-    const botao = comentarios.querySelector(".botao");
+if (window.innerWidth > 600) {
+    document.querySelectorAll(".comentarios").forEach(comentarios => {
+        comentarios.querySelector(".botao").classList.add("oculto");
+    });
+} else {
+    document.querySelectorAll(".comentarios").forEach(comentarios => {
+        const textos = comentarios.querySelector(".textos");
+        const botao = comentarios.querySelector(".botao");
 
-    textos.classList.add("oculto");
-    let oculto = true;
+        textos.classList.add("oculto");
+        let oculto = true;
 
-    botao.addEventListener("click", () => {
-        botao.textContent = oculto ? "Ocultar comentários" : "Mostrar comentários";
-        textos.classList.toggle("oculto");
-        oculto = !oculto
-    })
-});
+        botao.addEventListener("click", () => {
+            botao.textContent = oculto ? "Ocultar comentários" : "Mostrar comentários";
+            textos.classList.toggle("oculto");
+            oculto = !oculto
+        })
+    });
+}
