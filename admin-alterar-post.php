@@ -18,7 +18,7 @@ if (!$post) exit("Esse post não existe");
 
 <?php $css="admin.css"; require_once '_cabecalho.php'; ?>
 <body>
-    <form action="backend/editar-post.php" method="post" enctype="multipart/form-data">
+    <form action="backend/editar-post.php" method="post" enctype="multipart/form-data" id="form-alterar-post">
         <label for="nome">Título:</label>
         <input type="text" id="titulo" name="titulo" value="<?=htmlspecialchars($post["titulo"])?>" maxlength="50" required>
 
@@ -32,5 +32,7 @@ if (!$post) exit("Esse post não existe");
         
         <button type="submit">Editar</button>
     </form>
+
+    <a href="admin.php" id="a_voltar">Voltar à página de admin</a>
 </body>
 </html>

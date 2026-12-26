@@ -13,5 +13,11 @@ try {
     exit("Erro na conexão com o banco de dados.");
 }
 
+$caminho = "../midia/" . $_POST["midia"];
+
+if (file_exists($caminho) && is_file($caminho)) {
+    unlink($caminho);
+}
+
 voltarPagina("../admin.php");
 ?>

@@ -29,7 +29,7 @@ try {
     $variavel = $conn -> prepare($sql);
     $variavel -> execute([":titulo" => $titulo, ":midia" => $nome_midia, "descricao" => $descricao]);
 } catch (PDOException $e) {
-    exit("Erro na conexão com o banco de dados." . $e -> getMessage());
+    exit("Erro na conexão com o banco de dados.");
     unlink($caminho);
 }
 
