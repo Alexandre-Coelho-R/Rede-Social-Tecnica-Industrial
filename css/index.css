@@ -15,6 +15,7 @@ h1 {
     grid-template-columns: 1fr;
     padding: 2%;
     gap: 25px;
+    margin-bottom: 120px;
 }
 
 .post {
@@ -114,6 +115,28 @@ h1 {
 
 .comentarios > .botao {
     width: 100%;
+}
+
+#link_postar {
+    position: fixed;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 67;
+
+    text-decoration: none;
+    font-size: 30px;
+    background-color: lightblue;
+    padding: 12px 19px;
+    border-radius: 100%;
+    color: black;
+    border: 2px solid #6699CC;
+
+    transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+#link_postar:hover {
+    transform: translate(-50%, -5px);
 }
 
 @media (width > 600px) {

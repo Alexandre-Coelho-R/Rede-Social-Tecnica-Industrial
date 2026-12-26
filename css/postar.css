@@ -31,3 +31,12 @@ input, textarea {
 form > :last-child {
     margin-bottom: 0;
 }
+
+#a_voltar {
+    font-size: 18px;
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    
+    text-decoration: none;
+}

@@ -14,5 +14,7 @@
 
         <input type="submit">
     </form>
+
+    <a href="index.php" id="a_voltar">Voltar à página principal</a>
 </body>
 </html>

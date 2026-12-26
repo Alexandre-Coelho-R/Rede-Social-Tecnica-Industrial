@@ -63,5 +63,7 @@ $conn = conectar_bd();
         }
         ?>
     </div>
+
+    <a href="postar.php" id="link_postar">+</a>
 </body>
 </html>
