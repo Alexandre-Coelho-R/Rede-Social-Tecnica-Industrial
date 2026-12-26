@@ -39,6 +39,12 @@ h1 {
     font-family: var(--font-title);
 }
 
+.parte-principal > .midia {
+    max-height: 85dvh;
+    object-fit: cover;
+    object-position: center;
+}
+
 .parte-principal > p {
     margin-top: 2px;
     text-align: left;
@@ -139,14 +145,28 @@ h1 {
     transform: translate(-50%, -5px);
 }
 
-@media (width > 600px) {
+@media (width > 650px) {
     .post {
         grid-template-columns: 2fr 1fr;
         gap: 15px;
         border-radius: 1%;
+        width: 90%;
+        margin: 0 auto;
+    }
+
+    .parte-principal > h2 {
+        font-size: 26px;
+    }
+
+    .parte-principal > p {
+        font-size: 18px;
     }
 
     .comentarios > .textos {
         margin-top: 20px;
+    }
+
+    .comentarios > .textos > p {
+        font-size: 18px;
     }
 }
