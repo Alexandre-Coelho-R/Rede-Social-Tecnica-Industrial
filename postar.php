@@ -10,7 +10,7 @@
         <textarea type="text" name="descricao" id="descricao" maxlength="200" required></textarea>
 
         <label for="midia">Mídia do post</label>
-        <input type="file" name="midia" id="midia" accept=".jpg, .jpeg, .png, .gif, .mp4, .mp3">
+        <input type="file" name="midia" id="midia" accept=".jpg, .jpeg, .png, .gif, .webp, .avif, .svg">
 
         <input type="submit">
     </form>
