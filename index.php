@@ -24,9 +24,9 @@ $conn = conectar_bd();
             echo "
             <section class='post'>
                 <div class='parte-principal'>
-                    <h2>$titulo</h2>
-                    <img src='$midia' alt='Mídia do post'>
-                    <p>$descricao</p>
+                    <h2>" . htmlspecialchars($titulo) . "</h2>
+                    <img src='" . htmlspecialchars($midia) . "' alt='Mídia do post'>
+                    <p>" . htmlspecialchars($descricao) . "</p>
                     <form method='POST' class='reacao' id='form-$id'>
                         <input type='hidden' value='$id' name='id'>
                         <textarea rows='1' placeholder='Escreva seu comentário' class='comentario' name='comentario' maxlength='100'></textarea>

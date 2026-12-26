@@ -32,9 +32,9 @@ $conn = conectar_bd();
                 echo "
                     <tr>
                         <td>$id</td>
-                        <td>$titulo</td>
-                        <td>$midia</td>
-                        <td>$descricao</td>
+                        <td>" . htmlspecialchars($titulo) ."</td>
+                        <td>" . htmlspecialchars($midia) ."</td>
+                        <td>" . htmlspecialchars($descricao) ."</td>
                         <td><a href='admin-alterar-post.php?id=$id'><p>Editar</p></a></td>
                         <td> <form action='backend/excluir-post.php' method='post'> <input type='hidden' name='id' value='$id'> <button type='submit'>Excluir</button> </form> </td>
                     </tr>
