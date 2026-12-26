@@ -6,7 +6,9 @@ $conn = conectar_bd();
 
 $id = $_GET["id"];
 
-$sql = "SELECT titulo, midia, descricao FROM post WHERE id = :id";
+if (!is_numeric($id)) exit("Esse não é um id válido");
+
+$sql = "SELECT titulo, descricao, midia FROM post WHERE id = :id";
 
 $variavel = $conn->prepare($sql);
 $variavel->execute([":id" => $id]);
@@ -22,14 +24,16 @@ if (!$post) exit("Esse post não existe");
         <label for="nome">Título:</label>
         <input type="text" id="titulo" name="titulo" value="<?=htmlspecialchars($post["titulo"])?>" maxlength="50" required>
 
-        <label for="nome">Mídia:</label>
-        <input type="text" id="midia" name="midia" value="<?=htmlspecialchars($post["midia"])?>" maxlength="500">
+        <label for="midia">Mídia do post</label>
+        <input type="file" name="midia" id="midia" accept=".jpg, .jpeg, .png, .gif, .webp, .avif, .svg">
 
         <label for="nome">Descrição:</label>
         <input type="text" id="descricao" name="descricao" value="<?=htmlspecialchars($post["descricao"])?>" maxlength="200" required>
 
         <input type="hidden" id="id" name="id" value="<?=$id?>">
-        
+
+        <input type="hidden" id="caminho_original" name="caminho_original" value="<?=htmlspecialchars($post["midia"])?>">
+
         <button type="submit">Editar</button>
     </form>
 
