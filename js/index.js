@@ -19,7 +19,39 @@ document.querySelectorAll(".reacao").forEach(reacao => {
 
 if (window.innerWidth > 600) {
     document.querySelectorAll(".comentarios").forEach(comentarios => {
-        comentarios.querySelector(".botao").classList.add("oculto");
+        const botao = comentarios.querySelector(".botao");
+        const textos = comentarios.querySelector(".textos");
+        const cada_comentario = textos.querySelectorAll("p");
+        const qtd_comentarios = cada_comentario.length;
+
+        if (qtd_comentarios > 5) {
+            const adicional_clique = 3;
+
+            botao.textContent = "Mostrar mais comentários"
+
+            let inicio = 5;
+            for (let i = inicio; i < qtd_comentarios; i++) {
+                cada_comentario[i].classList.add("oculto");
+            }
+
+            botao.addEventListener("click", () => {
+                if (inicio >= qtd_comentarios) {
+                    inicio = 5;
+                    for (let i = inicio; i < qtd_comentarios; i++) {
+                        cada_comentario[i].classList.add("oculto");
+                    }
+                    botao.textContent = "Mostrar mais comentários"
+                } else {
+                    for (let i = inicio; i < qtd_comentarios && i < inicio + adicional_clique; i++) {
+                        cada_comentario[i].classList.remove("oculto");
+                    }
+                    inicio += adicional_clique;
+                    if (inicio >= qtd_comentarios) botao.textContent = "Ocultar comentários"
+                }
+            })
+        } else {
+            botao.classList.add("oculto");
+        }
     });
 } else {
     document.querySelectorAll(".comentarios").forEach(comentarios => {
