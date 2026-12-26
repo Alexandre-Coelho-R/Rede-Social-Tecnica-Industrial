@@ -17,54 +17,40 @@ document.querySelectorAll(".reacao").forEach(reacao => {
     });
 });
 
-if (window.innerWidth > 600) {
-    document.querySelectorAll(".comentarios").forEach(comentarios => {
-        const botao = comentarios.querySelector(".botao");
-        const textos = comentarios.querySelector(".textos");
-        const cada_comentario = textos.querySelectorAll("p");
-        const qtd_comentarios = cada_comentario.length;
+document.querySelectorAll(".comentarios").forEach(comentarios => {
+    const botao = comentarios.querySelector(".botao");
+    const textos = comentarios.querySelector(".textos");
+    const cada_comentario = textos.querySelectorAll("p");
+    const qtd_comentarios = cada_comentario.length;
 
-        if (qtd_comentarios > 5) {
-            const adicional_clique = 3;
+    const ehCelular = window.innerWidth <= 600;
+    const INICIO = ehCelular ? 3 : 5; 
+    const ADICIONAL_CLIQUE = ehCelular ? 3 : 5;
 
-            botao.textContent = "Mostrar mais comentários"
+    if (qtd_comentarios > INICIO) {
+        botao.textContent = "Mostrar mais comentários"
 
-            let inicio = 5;
-            for (let i = inicio; i < qtd_comentarios; i++) {
-                cada_comentario[i].classList.add("oculto");
-            }
-
-            botao.addEventListener("click", () => {
-                if (inicio >= qtd_comentarios) {
-                    inicio = 5;
-                    for (let i = inicio; i < qtd_comentarios; i++) {
-                        cada_comentario[i].classList.add("oculto");
-                    }
-                    botao.textContent = "Mostrar mais comentários"
-                } else {
-                    for (let i = inicio; i < qtd_comentarios && i < inicio + adicional_clique; i++) {
-                        cada_comentario[i].classList.remove("oculto");
-                    }
-                    inicio += adicional_clique;
-                    if (inicio >= qtd_comentarios) botao.textContent = "Ocultar comentários"
-                }
-            })
-        } else {
-            botao.classList.add("oculto");
+        let inicio = INICIO;
+        for (let i = inicio; i < qtd_comentarios; i++) {
+            cada_comentario[i].classList.add("oculto");
         }
-    });
-} else {
-    document.querySelectorAll(".comentarios").forEach(comentarios => {
-        const textos = comentarios.querySelector(".textos");
-        const botao = comentarios.querySelector(".botao");
-
-        textos.classList.add("oculto");
-        let oculto = true;
 
         botao.addEventListener("click", () => {
-            botao.textContent = oculto ? "Ocultar comentários" : "Mostrar comentários";
-            textos.classList.toggle("oculto");
-            oculto = !oculto
+            if (inicio >= qtd_comentarios) {
+                inicio = INICIO;
+                for (let i = inicio; i < qtd_comentarios; i++) {
+                    cada_comentario[i].classList.add("oculto");
+                }
+                botao.textContent = "Mostrar mais comentários"
+            } else {
+                for (let i = inicio; i < qtd_comentarios && i < inicio + ADICIONAL_CLIQUE; i++) {
+                    cada_comentario[i].classList.remove("oculto");
+                }
+                inicio += ADICIONAL_CLIQUE;
+                if (inicio >= qtd_comentarios) botao.textContent = "Ocultar comentários"
+            }
         })
-    });
-}
+    } else {
+        botao.classList.add("oculto");
+    }
+});
