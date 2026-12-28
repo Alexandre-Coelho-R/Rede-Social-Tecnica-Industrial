@@ -13,3 +13,20 @@
     --font-title: 'Inter', sans-serif;
     --font-text: "Segoe UI", sans-serif;
 }
+
+body{
+    height: 100vh;
+    background: linear-gradient(135deg, #9d9ea0, #8191c9);
+}
+
+h1 {
+    font-size: var(--big-text-size);
+    text-wrap: balance;
+    
+    text-align: center;
+    padding-top: 15px;
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+    font-family: Georgia, serif;
+    background-color: lightblue;
+}

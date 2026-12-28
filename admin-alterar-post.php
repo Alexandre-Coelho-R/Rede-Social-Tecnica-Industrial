@@ -19,7 +19,10 @@ if (!$post) exit("Esse post não existe");
 ?>
 
 <?php $css="admin.css"; require_once '_cabecalho.php'; ?>
+
 <body>
+    <h1>Rede Social Técnica Industrial</h1>
+
     <form action="backend/editar-post.php" method="post" enctype="multipart/form-data" id="form-alterar-post">
         <label for="nome">Título:</label>
         <input type="text" id="titulo" name="titulo" value="<?=htmlspecialchars($post["titulo"])?>" maxlength="50" required>

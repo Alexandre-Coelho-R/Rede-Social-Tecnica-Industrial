@@ -1,14 +1,4 @@
-h1 {
-    font-size: var(--big-text-size);
-    text-wrap: balance;
-    
-    text-align: center;
-    padding-top: 15px;
-    padding-bottom: 15px;
-    margin-bottom: 10px;
-    font-family: Georgia, serif;
-    background-color: lightblue;
-}
+
 
 #posts {
     display: grid;
@@ -21,9 +11,10 @@ h1 {
 .post {
     background-color: #F0F2F5;
     padding: 10px;
-    border-radius: 4%;
+    border-radius: 20px;
     display: grid;
     grid-template-columns: 1fr;
+    border: #bafc00 1px solid;
 }
 
 .post, .parte-principal, .parte-principal > * {
@@ -37,12 +28,14 @@ h1 {
     font-size: 22px;
     font-weight: 700;
     font-family: var(--font-title);
+    color: #0231CC;
 }
 
 .parte-principal > .midia {
     max-height: 85dvh;
     object-fit: cover;
     object-position: center;
+    border: #bafc00 1px solid;
 }
 
 .parte-principal > p {
@@ -169,4 +162,14 @@ h1 {
     .comentarios > .textos > p {
         font-size: 18px;
     }
+}
+
+.comentarios > h2{
+     margin-bottom: 5px;
+    text-align: center;
+    text-wrap: balance;
+    font-size: 22px;
+    font-weight: 700;
+    font-family: var(--font-title);
+    color: #071b5e;
 }

@@ -2,7 +2,9 @@
 <body>
     <h1>Rede Social Técnica Industrial</h1>
 
+    
     <form action="backend/criar-post.php" method="POST" enctype="multipart/form-data">
+        <h2>Faça seu post</h2>
         <label for="titulo">Título do post</label>
         <input type="text" name="titulo" id="titulo" maxlength="50" required>
 

@@ -8,6 +8,7 @@ $conn = conectar_bd();
 <body>
     <h1>Rede Social Técnica Industrial</h1>
 
+    
     <div id="posts">
         <?php
         $select = $conn -> query("SELECT * FROM post ORDER BY id DESC");
@@ -42,9 +43,10 @@ $conn = conectar_bd();
             $select2 = $conn -> query("SELECT texto FROM comentario WHERE fk_post=$id ORDER BY id_comentario ASC");
             $textos_comentarios = $select2 -> fetchAll(PDO::FETCH_COLUMN);
 
-            if (count($textos_comentarios) > 0) {
+            if (count($textos_comentarios) >= 0) {
                 echo "
                 <div class='comentarios'>
+                    <h2>Comentários</h2>
                     <div class='textos'>
                 ";
 
